@@ -25,12 +25,4 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           mode: ${{ github.event_name == 'pull_request' && 'review' || 'commit' }}
-      - uses: paambaati/codeclimate-action@v9.0.0
-        env:
-          CC_TEST_REPORTER_ID: "${{ secrets.CC_TEST_REPORTER_ID }}"
-        with:
-          coverageCommand: |
-            cargo llvm-cov nextest --lcov --output-path lcov.info
-          coverageLocations: |
-            lcov.info:lcov
-          debug: true
+      - run: cargo llvm-cov nextest
